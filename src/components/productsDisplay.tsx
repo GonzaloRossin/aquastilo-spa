@@ -1,11 +1,18 @@
 import { Grid } from "@mui/material";
 
-export default function ItemsDisplay({children}: {children: React.ReactNode[]}) {
+export default function GridItemsDisplay(
+    {
+        items,
+        gridSize,
+        resourceName,
+        itemComponent: ItemComponent
+    }
+) {
   return (
     <Grid container spacing={2}>
-      {children.map((child, index) => (
-        <Grid size={4} key={index}>
-          {child}
+      {items.map((item, index: number) => (
+        <Grid size={gridSize} key={index}>
+          <ItemComponent key={index} {...{ [resourceName]: item }} />
         </Grid>
       ))}
     </Grid>

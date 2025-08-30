@@ -2,6 +2,7 @@ import Grid from '@mui/material/Grid';
 import CategoriesDisplay from '../components/categoriesDisplay';
 import ItemsDisplay from '../components/productsDisplay';
 import PaginationComponent from '../components/pagination';
+import ProductCard from '../components/productCard';
 
 export default function CatalogPage() {
   return (
@@ -10,7 +11,7 @@ export default function CatalogPage() {
         <CategoriesDisplay children={[]} />
       </Grid>
       <Grid size={9}>
-        <ItemsDisplay children={[]} />
+        <ItemsDisplay gridSize={3} resourceName="product" itemComponent={ProductCard} items={[]} />
       </Grid>
       <Grid size={12} style={{ display: 'flex', justifyContent: 'center', marginTop: '20px' }}>
         <PaginationComponent />
