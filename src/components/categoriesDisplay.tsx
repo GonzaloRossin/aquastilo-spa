@@ -1,7 +1,6 @@
-import { Paper } from "@mui/material";
+import { Paper, Skeleton } from "@mui/material";
 
-export default function CategoriesDisplay({children}: {children: React.ReactNode[]}) {
-    const [categoryList] = children;
+export default function CategoriesDisplay({categories, isLoading}: {categories: string[] | null, isLoading: boolean}) {
   return (
     <Paper elevation={3} style={
         { 
@@ -10,9 +9,15 @@ export default function CategoriesDisplay({children}: {children: React.ReactNode
         }
     }>
       <h2>Categories</h2>
-      <ul >
-        {categoryList}
-      </ul>
+      {isLoading || !categories ? (
+        <Skeleton variant="rounded" width={210} height={60} />
+      ) : (
+        <ul>
+          {categories.map((category) => (
+            <li key={category}>{category}</li>
+          ))}
+        </ul>
+      )}
     </Paper>
   )
 }

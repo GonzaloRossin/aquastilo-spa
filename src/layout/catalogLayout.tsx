@@ -1,17 +1,27 @@
 import Grid from '@mui/material/Grid';
 import CategoriesDisplay from '../components/categoriesDisplay';
-import ItemsDisplay from '../components/productsDisplay';
 import PaginationComponent from '../components/pagination';
 import ProductCard from '../components/productCard';
+import { useCategories } from '../hooks/useCategories';
+import { useProducts } from '../hooks/useProducts';
+import GridItemsDisplay from '../components/productsDisplay';
+import { Skeleton } from '@mui/material';
 
 export default function CatalogPage() {
+    const { isLoading, data: categories } = useCategories();
+    const { isLoading: isLoadingProducts, data: products } = useProducts();
+
   return (
     <Grid container spacing={2} style={{ padding: '20px' }}>
       <Grid size={3}>
-        <CategoriesDisplay children={[]} />
+        <CategoriesDisplay categories={categories} isLoading={isLoading} />
       </Grid>
       <Grid size={9}>
-        <ItemsDisplay gridSize={3} resourceName="product" itemComponent={ProductCard} items={[]} />
+        {isLoadingProducts ? (
+          <Skeleton variant="rounded" width={210} height={60} />
+        ) : (
+          <GridItemsDisplay gridSize={3} resourceName="product" itemComponent={ProductCard} items={products?.products || []} />
+        )}
       </Grid>
       <Grid size={12} style={{ display: 'flex', justifyContent: 'center', marginTop: '20px' }}>
         <PaginationComponent />
