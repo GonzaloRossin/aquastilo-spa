@@ -1,6 +1,7 @@
-import { Paper, Skeleton } from "@mui/material";
+import { Button, Paper, Skeleton, Stack } from "@mui/material";
+import CategoryButton from "./categoryButton";
 
-export default function CategoriesDisplay({categories, isLoading}: {categories: string[] | null, isLoading: boolean}) {
+export default function CategoriesDisplay({categories, currentCategory, isLoading, onCategoryChange}: {categories: string[] | null, currentCategory: string, isLoading: boolean, onCategoryChange: (category: string) => void}) {
   return (
     <Paper elevation={3} style={
         { 
@@ -12,11 +13,16 @@ export default function CategoriesDisplay({categories, isLoading}: {categories: 
       {isLoading || !categories ? (
         <Skeleton variant="rounded" width={210} height={60} />
       ) : (
-        <ul>
+        <Stack spacing={1}>
           {categories.map((category) => (
-            <li key={category}>{category}</li>
+            <CategoryButton 
+              key={category}
+              categoryName={category}
+              onClick={onCategoryChange}
+              currentCategory={currentCategory}
+            />
           ))}
-        </ul>
+        </Stack>
       )}
     </Paper>
   )

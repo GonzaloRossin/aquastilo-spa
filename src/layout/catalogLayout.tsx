@@ -6,15 +6,26 @@ import { useCategories } from '../hooks/useCategories';
 import { useProducts } from '../hooks/useProducts';
 import GridItemsDisplay from '../components/productsDisplay';
 import { Skeleton } from '@mui/material';
+import { useState } from 'react';
 
 export default function CatalogPage() {
     const { isLoading, data: categories } = useCategories();
-    const { isLoading: isLoadingProducts, data: products } = useProducts();
+    const [actualCategory, setActualCategory] = useState<string>('beauty');
+    const { isLoading: isLoadingProducts, data: products } = useProducts(actualCategory);
+
+    const changeCategory = (category: string) => {
+        setActualCategory(category);
+    }
 
   return (
     <Grid container spacing={2} style={{ padding: '20px' }}>
       <Grid size={3}>
-        <CategoriesDisplay categories={categories} isLoading={isLoading} />
+        <CategoriesDisplay
+            categories={categories}
+            currentCategory={actualCategory} 
+            isLoading={isLoading} 
+            onCategoryChange={changeCategory} 
+        />
       </Grid>
       <Grid size={9}>
         {isLoadingProducts ? (

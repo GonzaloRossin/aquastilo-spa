@@ -14,7 +14,7 @@ export const useResource = (url: string, refreshDependencies: any[]) => {
         }
     )
     ();
-    },refreshDependencies)
+    },refreshDependencies ? refreshDependencies : [])
 
     return { isLoading, data };
 }
