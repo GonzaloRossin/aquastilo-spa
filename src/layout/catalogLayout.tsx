@@ -9,12 +9,18 @@ import { Skeleton } from '@mui/material';
 import { useState } from 'react';
 
 export default function CatalogPage() {
+    const ITEMS_PER_PAGE = 10;
     const { isLoading, data: categories } = useCategories();
+    const [skip, setSkip] = useState<number>(0);
     const [actualCategory, setActualCategory] = useState<string>('beauty');
-    const { isLoading: isLoadingProducts, data: products } = useProducts(actualCategory);
+    const { isLoading: isLoadingProducts, data: products } = useProducts(actualCategory, 10, skip);
 
     const changeCategory = (category: string) => {
         setActualCategory(category);
+    }
+
+    const handlePageChange = (newSkip: number) => {
+        setSkip(newSkip);
     }
 
   return (
@@ -35,7 +41,11 @@ export default function CatalogPage() {
         )}
       </Grid>
       <Grid size={12} style={{ display: 'flex', justifyContent: 'center', marginTop: '20px' }}>
-        <PaginationComponent />
+        <PaginationComponent
+          totalItems={products?.total || 0}
+          onSetSkip={handlePageChange}
+          itemsPerPage={ITEMS_PER_PAGE}
+        />
       </Grid>
     </Grid>
   )
