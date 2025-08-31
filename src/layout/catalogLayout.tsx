@@ -5,7 +5,7 @@ import ProductCard from '../components/productCard';
 import { useCategories } from '../hooks/useCategories';
 import { useProducts } from '../hooks/useProducts';
 import GridItemsDisplay from '../components/productsDisplay';
-import { Skeleton } from '@mui/material';
+import { CircularProgress } from '@mui/material';
 import { useState } from 'react';
 
 export default function CatalogPage() {
@@ -24,8 +24,8 @@ export default function CatalogPage() {
     }
 
   return (
-    <Grid container spacing={2} style={{ padding: '20px' }}>
-      <Grid size={3}>
+    <Grid container spacing={2}>
+      <Grid size={3} style={{ height: '100%', position: 'sticky', top: 0 }}>
         <CategoriesDisplay
             categories={categories}
             currentCategory={actualCategory} 
@@ -33,19 +33,19 @@ export default function CatalogPage() {
             onCategoryChange={changeCategory} 
         />
       </Grid>
-      <Grid size={9}>
+      <Grid container size={9} paddingY={2}>
         {isLoadingProducts ? (
-          <Skeleton variant="rounded" width={210} height={60} />
+          <CircularProgress  size={90} sx={{ display: 'flex', justifySelf: 'center', alignSelf: 'center' }}/>
         ) : (
-          <GridItemsDisplay gridSize={3} resourceName="product" itemComponent={ProductCard} items={products?.products || []} />
+          <GridItemsDisplay resourceName="product" itemComponent={ProductCard} items={products?.products || []} />
         )}
-      </Grid>
-      <Grid size={12} style={{ display: 'flex', justifyContent: 'center', marginTop: '20px' }}>
-        <PaginationComponent
-          totalItems={products?.total || 0}
-          onSetSkip={handlePageChange}
-          itemsPerPage={ITEMS_PER_PAGE}
-        />
+        <Grid size={12} display="flex" justifyContent="center" marginTop={4}>
+          <PaginationComponent
+            totalItems={products?.total || 0}
+            onSetSkip={handlePageChange}
+            itemsPerPage={ITEMS_PER_PAGE}
+          />
+        </Grid>
       </Grid>
     </Grid>
   )
