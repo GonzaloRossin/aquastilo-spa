@@ -12,7 +12,15 @@ export default function PaginationComponent(
     }) {
         const pageCount = Math.ceil(totalItems / itemsPerPage);
 
+        const handlePageChange = (_event: React.ChangeEvent<unknown>, page: number) => {
+            onSetSkip((page - 1) * itemsPerPage);
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        };
+
   return (
-    <Pagination count={pageCount} onChange={(event, page) => onSetSkip((page - 1) * itemsPerPage)} />
+    <Pagination count={pageCount} onChange={handlePageChange} />
   );
 }
