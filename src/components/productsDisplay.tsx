@@ -3,12 +3,10 @@ import { Grid } from "@mui/material";
 export default function GridItemsDisplay(
     {
         items,
-        gridSize,
         resourceName,
         itemComponent: ItemComponent
     }: {
         items: any[],
-        gridSize: number,
         resourceName: string,
         itemComponent: React.ElementType
     }
@@ -16,11 +14,9 @@ export default function GridItemsDisplay(
   
 
   return (
-    <Grid container spacing={2}>
+    <Grid container spacing={4} paddingX={2}>
       {items.map((item: any, index: number) => (
-        <Grid size={gridSize} key={index}>
           <ItemComponent key={index} {...{ [resourceName]: item }} />
-        </Grid>
       ))}
     </Grid>
   );
